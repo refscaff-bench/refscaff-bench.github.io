@@ -1,0 +1,46 @@
+{
+  "experiment": "exp-04-mag-bgc-recovery",
+  "title": "CAMI2 MAG scaffolding and biosynthetic gene cluster recovery",
+  "takeaway": "On the 17-MAG anti-leakage benchmark (input GF >= 80%), Multi-CSAR increases intact antiSMASH BGCs by 40.7%, GECCO BGCs by 81.3%, and reaches a 32.35% Ceiling Closure Fraction.",
+  "sourceRepo": "https://github.com/refscaff-bench/exp-04-mag-bgc-recovery",
+  "views": [
+    {
+      "id": "bgc-recovery",
+      "label": "BGC Recovery & CCF (%)",
+      "yAxisTitle": "Percentage (%)",
+      "xAxisTitle": "BGC-QUAST v1.1.0 benchmark metric (GF >= 80%)",
+      "type": "bar",
+      "series": [
+        {
+          "name": "Multi-CSAR (17-MAG anti-leakage benchmark)",
+          "color": ["#009E73", "#0072B2", "#CC79A7"],
+          "x": [
+            "Intact antiSMASH v8.0.4 BGCs lift",
+            "Intact GECCO BGCs lift",
+            "Ceiling Closure Fraction (CCF)"
+          ],
+          "y": [40.7, 81.3, 32.35]
+        }
+      ]
+    },
+    {
+      "id": "cohort-funnel",
+      "label": "CAMI2 Trio Funnel",
+      "yAxisTitle": "Trios / MAGs (count)",
+      "xAxisTitle": "Anti-leakage evaluation stage",
+      "type": "bar",
+      "series": [
+        {
+          "name": "CAMI2 Hard Mode Cohort",
+          "color": ["#64748B", "#0072B2", "#009E73"],
+          "x": [
+            "Hard Mode trios (Marine + Plant)",
+            "Staged evaluation trios",
+            "Anti-leakage MAGs (GF >= 80%)"
+          ],
+          "y": [310, 108, 17]
+        }
+      ]
+    }
+  ]
+}

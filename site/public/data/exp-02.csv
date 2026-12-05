@@ -1,0 +1,4 @@
+calibration_anchor,anim_percent,margin_above_species_boundary_pct,tool
+Species boundary (standard),95.00,0.00,pyANI-plus
+Species-tier lower ANIm,96.29,1.29,pyANI-plus
+Strain-tier upper ANIm,98.78,3.78,pyANI-plus

@@ -1,0 +1,55 @@
+{
+  "experiment": "exp-01-reference-count",
+  "title": "Reference panel size scaling across 10 bacterial genera",
+  "takeaway": "Each of the 3 scaffolders is evaluated across 4 reference panel sizes (5 to 20 guide genomes) over 10 genera curated from 3,527 NCBI GenBank pairs (120 panel-scaffolder benchmark cells).",
+  "sourceRepo": "https://github.com/refscaff-bench/exp-01-reference-count",
+  "views": [
+    {
+      "id": "panel-design",
+      "label": "Panel Tiers x Genera",
+      "yAxisTitle": "Guide genomes per genus (count)",
+      "xAxisTitle": "Reference panel tier",
+      "type": "bar",
+      "series": [
+        {
+          "name": "MeDuSa (graph path-cover)",
+          "color": "#0072B2",
+          "x": ["REF_05", "REF_10", "REF_15", "REF_20"],
+          "y": [5, 10, 15, 20]
+        },
+        {
+          "name": "Multi-CSAR (algebraic rearrangements)",
+          "color": "#009E73",
+          "x": ["REF_05", "REF_10", "REF_15", "REF_20"],
+          "y": [5, 10, 15, 20]
+        },
+        {
+          "name": "Ragout (breakpoint-graph synteny)",
+          "color": "#D55E00",
+          "x": ["REF_05", "REF_10", "REF_15", "REF_20"],
+          "y": [5, 10, 15, 20]
+        }
+      ]
+    },
+    {
+      "id": "cohort-funnel",
+      "label": "Curation Funnel",
+      "yAxisTitle": "Count (log-friendly comparison)",
+      "xAxisTitle": "Benchmark design stage",
+      "type": "bar",
+      "series": [
+        {
+          "name": "Experiment 01 Cohort & Matrix",
+          "color": "#0B6E75",
+          "x": [
+            "NCBI GenBank pairs screened",
+            "Total panel-scaffolder cells (10x4x3)",
+            "Maximum guide panel (REF_20)",
+            "Bacterial genera evaluated"
+          ],
+          "y": [3527, 120, 20, 10]
+        }
+      ]
+    }
+  ]
+}

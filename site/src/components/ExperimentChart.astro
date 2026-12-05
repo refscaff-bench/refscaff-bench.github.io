@@ -1,0 +1,217 @@
+---
+interface Props {
+  dataUrl: string;
+  csvUrl: string;
+  chartId: string;
+}
+
+const { dataUrl, csvUrl, chartId } = Astro.props;
+---
+
+<section
+  class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6"
+  aria-labelledby={`${chartId}-heading`}
+>
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+    <div class="min-w-0">
+      <h2 id={`${chartId}-heading`} class="text-lg font-semibold text-[var(--text-primary)]" data-chart-title>
+        Loading benchmark visualization…
+      </h2>
+      <p class="mt-1 text-sm text-[var(--text-secondary)] prose-measure" data-chart-takeaway>
+        Reading verified dataset from {dataUrl}.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 shrink-0">
+      <a
+        href={csvUrl}
+        download
+        class="inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-medium font-mono text-[var(--text-primary)] hover:border-[var(--pst-color-primary)] hover:text-[var(--pst-color-primary)] transition-colors"
+      >
+        Download CSV
+      </a>
+      <a
+        href={dataUrl}
+        download
+        class="inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-medium font-mono text-[var(--text-primary)] hover:border-[var(--pst-color-primary)] hover:text-[var(--pst-color-primary)] transition-colors"
+      >
+        Download JSON
+      </a>
+    </div>
+  </div>
+
+  <div class="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Chart view selector" data-chart-tabs></div>
+
+  <div
+    id={chartId}
+    data-chart-canvas
+    data-url={dataUrl}
+    class="mt-4 min-h-[360px] w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2"
+  >
+    <p class="p-6 text-sm text-[var(--text-secondary)]">Initializing interactive Plotly chart…</p>
+  </div>
+</section>
+
+<script>
+  import Plotly from 'plotly.js-basic-dist-min';
+
+  interface ChartSeries {
+    name: string;
+    color: string | string[];
+    x: string[];
+    y: number[];
+  }
+
+  interface ChartView {
+    id: string;
+    label: string;
+    yAxisTitle: string;
+    xAxisTitle: string;
+    type: 'bar' | 'scatter';
+    yRange?: [number, number];
+    series: ChartSeries[];
+  }
+
+  interface ChartPayload {
+    title: string;
+    takeaway: string;
+    views: ChartView[];
+  }
+
+  function getThemeColors() {
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    return {
+      paper: isDark ? '#0d1117' : '#ffffff',
+      plot: isDark ? '#0d1117' : '#ffffff',
+      text: isDark ? '#e6edf3' : '#0f172a',
+      muted: isDark ? '#8b949e' : '#475569',
+      grid: isDark ? '#30363d' : '#e2e8f0',
+    };
+  }
+
+  async function mountChart(container: HTMLElement) {
+    const url = container.dataset.url;
+    if (!url) return;
+    const section = container.closest('section');
+    const titleEl = section?.querySelector('[data-chart-title]');
+    const takeawayEl = section?.querySelector('[data-chart-takeaway]');
+    const tabsEl = section?.querySelector('[data-chart-tabs]');
+
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const payload = (await response.json()) as ChartPayload;
+
+      if (titleEl) titleEl.textContent = payload.title;
+      if (takeawayEl) takeawayEl.textContent = payload.takeaway;
+
+      let activeViewIndex = 0;
+
+      function renderView(index: number) {
+        activeViewIndex = index;
+        const view = payload.views[index];
+        if (!view) return;
+        const theme = getThemeColors();
+
+        const traces = view.series.map((s) => ({
+          type: 'bar' as const,
+          name: s.name,
+          x: s.x,
+          y: s.y,
+          marker: { color: s.color },
+          text: s.y.map((v) => String(v)),
+          textposition: 'outside' as const,
+          cliponaxis: false,
+        }));
+
+        const layout: Partial<Plotly.Layout> = {
+          paper_bgcolor: theme.paper,
+          plot_bgcolor: theme.plot,
+          font: {
+            family: 'Plus Jakarta Sans, -apple-system, sans-serif',
+            color: theme.text,
+            size: 13,
+          },
+          margin: { t: 28, r: 24, b: 64, l: 68 },
+          barmode: 'group',
+          showlegend: view.series.length > 1,
+          legend: {
+            orientation: 'h',
+            y: -0.22,
+            x: 0,
+            font: { color: theme.text, size: 12 },
+          },
+          xaxis: {
+            title: { text: view.xAxisTitle, font: { color: theme.muted, size: 12 } },
+            gridcolor: theme.grid,
+            linecolor: theme.grid,
+            tickfont: { color: theme.text, size: 12 },
+          },
+          yaxis: {
+            title: { text: view.yAxisTitle, font: { color: theme.muted, size: 12 } },
+            gridcolor: theme.grid,
+            linecolor: theme.grid,
+            tickfont: { color: theme.text, size: 12 },
+            range: view.yRange,
+            zerolinecolor: theme.grid,
+          },
+        };
+
+        container.innerHTML = '';
+        Plotly.newPlot(container, traces, layout, {
+          responsive: true,
+          displayModeBar: true,
+          displaylogo: false,
+          modeBarButtonsToRemove: ['lasso2d', 'select2d'],
+        });
+
+        if (tabsEl) {
+          Array.from(tabsEl.querySelectorAll('button')).forEach((btn, idx) => {
+            const selected = idx === index;
+            btn.setAttribute('aria-selected', String(selected));
+            btn.className = selected
+              ? 'rounded-md px-3 py-1.5 text-xs font-semibold bg-[var(--btn-primary-bg)] text-white transition-colors'
+              : 'rounded-md px-3 py-1.5 text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors';
+          });
+        }
+      }
+
+      if (tabsEl) {
+        tabsEl.innerHTML = '';
+        payload.views.forEach((view, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.role = 'tab';
+          btn.textContent = view.label;
+          btn.addEventListener('click', () => renderView(idx));
+          tabsEl.appendChild(btn);
+        });
+      }
+
+      renderView(0);
+
+      window.addEventListener('refscaff-theme-change', () => {
+        const theme = getThemeColors();
+        Plotly.relayout(container, {
+          paper_bgcolor: theme.paper,
+          plot_bgcolor: theme.plot,
+          'font.color': theme.text,
+          'legend.font.color': theme.text,
+          'xaxis.title.font.color': theme.muted,
+          'xaxis.gridcolor': theme.grid,
+          'xaxis.linecolor': theme.grid,
+          'xaxis.tickfont.color': theme.text,
+          'yaxis.title.font.color': theme.muted,
+          'yaxis.gridcolor': theme.grid,
+          'yaxis.linecolor': theme.grid,
+          'yaxis.tickfont.color': theme.text,
+          'yaxis.zerolinecolor': theme.grid,
+        });
+      });
+    } catch (err) {
+      container.innerHTML = `<p class="p-6 text-sm text-[var(--pst-color-accent)]">Unable to load benchmark data (${String(err)}).</p>`;
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-chart-canvas]').forEach(mountChart);
+</script>

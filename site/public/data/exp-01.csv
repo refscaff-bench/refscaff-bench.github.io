@@ -1,0 +1,5 @@
+tier,guide_genomes_per_genus,genera_count,scaffolders_evaluated,panel_scaffolder_cells,ncbi_pairs_curated
+REF_05,5,10,3,30,3527
+REF_10,10,10,3,30,3527
+REF_15,15,10,3,30,3527
+REF_20,20,10,3,30,3527

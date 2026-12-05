@@ -1,0 +1,146 @@
+---
+import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  activePath?: string;
+}
+
+const {
+  title,
+  description = 'Benchmarking Reference-Based Genome Assembly Scaffolders Across Bacterial Isolates and Metagenome-Assembled Genomes.',
+  activePath = '/',
+} = Astro.props;
+
+const navLinks = [
+  { label: 'Experiments', href: '/#experiments', match: '/projects', mobile: true },
+  { label: 'Documentation', href: '/docs/getting_started/overview.html', match: '/docs', mobile: true },
+  { label: 'GitHub', href: 'https://github.com/refscaff-bench', external: true, mobile: false },
+  { label: 'Discussions', href: 'https://github.com/orgs/refscaff-bench/discussions', external: true, mobile: false },
+];
+---
+
+<!doctype html>
+<html lang="en" data-mode="light" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        var mode = 'light';
+        var theme = 'light';
+        try {
+          var savedMode = localStorage.getItem('mode');
+          var savedTheme = localStorage.getItem('theme');
+          if (savedTheme === 'dark' || savedTheme === 'light') {
+            theme = savedTheme;
+            mode = savedMode || savedTheme;
+          } else if (savedMode === 'dark' || savedMode === 'light') {
+            mode = savedMode;
+            theme = savedMode;
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            mode = 'auto';
+            theme = 'dark';
+          }
+        } catch (_) {}
+        document.documentElement.dataset.mode = mode;
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[var(--pst-color-primary)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Skip to main content
+    </a>
+
+    <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/95 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 text-sm font-semibold tracking-tight whitespace-nowrap shrink-0 text-[var(--text-primary)] hover:text-[var(--pst-color-primary)] transition-colors"
+        >
+          <img src="/favicon.svg" alt="" width="24" height="24" class="h-6 w-6 rounded shrink-0" />
+          <span>RefScaff-Bench</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-1 sm:gap-2 min-w-0">
+          <ul class="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-medium">
+            {navLinks.map((item) => {
+              const isActive = item.match && activePath.startsWith(item.match);
+              return (
+                <li class={item.mobile ? '' : 'hidden sm:block'}>
+                  <a
+                    href={item.href}
+                    target={item.external ? '_blank' : undefined}
+                    rel={item.external ? 'noopener noreferrer' : undefined}
+                    class:list={[
+                      'rounded-md px-1.5 sm:px-2.5 py-1.5 transition-colors whitespace-nowrap',
+                      isActive
+                        ? 'text-[var(--pst-color-primary)] bg-[var(--bg-surface)]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)]',
+                    ]}
+                  >
+                    {item.label === 'Documentation' ? (
+                      <>
+                        <span class="sm:hidden">Docs</span>
+                        <span class="hidden sm:inline">Documentation</span>
+                      </>
+                    ) : (
+                      item.label
+                    )}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <div class="ml-0.5 sm:ml-1 pl-1.5 sm:pl-2 border-l border-[var(--border-subtle)] shrink-0">
+            <ThemeToggle />
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+      <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-[var(--text-secondary)] sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div>
+          <p class="font-medium text-[var(--text-primary)]">
+            RefScaff-Bench · Center for Bioinformatics, Saarland University (2026)
+          </p>
+          <p class="mt-1">
+            Sina Berk Golech · Advisor: Prof. Dr. Alexey Gurevich · MIT License
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="/docs/getting_started/overview.html" class="hover:text-[var(--pst-color-primary)] transition-colors">
+            Documentation
+          </a>
+          <a href="https://github.com/refscaff-bench/core-framework" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--pst-color-primary)] transition-colors">
+            Core Framework
+          </a>
+          <a href="https://github.com/orgs/refscaff-bench/discussions" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--pst-color-primary)] transition-colors">
+            Discussions
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

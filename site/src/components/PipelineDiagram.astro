@@ -1,0 +1,78 @@
+<figure class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6">
+  <figcaption class="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+    <span class="font-semibold text-[var(--text-primary)]">Benchmarking pipeline architecture</span>
+    <span class="font-mono">Snakemake + Docker · Isolate &amp; CAMI2 MAG workflows</span>
+  </figcaption>
+
+  <svg
+    viewBox="0 0 960 250"
+    class="w-full h-auto"
+    role="img"
+    aria-labelledby="pipeline-svg-title pipeline-svg-desc"
+  >
+    <title id="pipeline-svg-title">RefScaff-Bench evaluation workflow</title>
+    <desc id="pipeline-svg-desc">
+      Draft contigs and guide reference panels enter three scaffolders (MeDuSa, Multi-CSAR, and Ragout) and are evaluated with QUAST v5.3 and BGC-QUAST v1.1.0 using antiSMASH v8.0.4, GECCO, and DeepBGC.
+    </desc>
+
+    <defs>
+      <marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-secondary)" />
+      </marker>
+    </defs>
+
+    <!-- Stage 1: Inputs -->
+    <g>
+      <rect x="12" y="24" width="252" height="92" rx="8" fill="var(--bg-canvas)" stroke="var(--border-subtle)" stroke-width="1.5" />
+      <text x="26" y="50" font-size="11" font-family="JetBrains Mono, monospace" fill="var(--pst-color-primary)" font-weight="600">01 INPUT COHORTS</text>
+      <text x="26" y="74" font-size="14" font-family="Plus Jakarta Sans, sans-serif" fill="var(--text-primary)" font-weight="600">Draft Contigs</text>
+      <text x="26" y="95" font-size="11" font-family="Plus Jakarta Sans, sans-serif" fill="var(--text-secondary)">3,527 GenBank pairs · 310 CAMI2 trios</text>
+
+      <rect x="12" y="134" width="252" height="92" rx="8" fill="var(--bg-canvas)" stroke="var(--border-subtle)" stroke-width="1.5" />
+      <text x="26" y="160" font-size="11" font-family="JetBrains Mono, monospace" fill="var(--pst-color-secondary)" font-weight="600">GUIDE REFERENCES</text>
+      <text x="26" y="184" font-size="14" font-family="Plus Jakarta Sans, sans-serif" fill="var(--text-primary)" font-weight="600">Reference Panels</text>
+      <text x="26" y="205" font-size="11" font-family="Plus Jakarta Sans, sans-serif" fill="var(--text-secondary)">REF_05..20 · pyANI-plus 96.29%–98.78%</text>
+    </g>
+
+    <!-- Arrows Stage 1 -> Stage 2 -->
+    <path d="M 264 70 L 326 70" stroke="var(--text-secondary)" stroke-width="1.5" fill="none" marker-end="url(#arrow-head)" />
+    <path d="M 264 180 L 326 180" stroke="var(--text-secondary)" stroke-width="1.5" fill="none" marker-end="url(#arrow-head)" />
+    <path d="M 294 70 L 294 180" stroke="var(--text-secondary)" stroke-width="1.5" fill="none" />
+    <path d="M 294 125 L 326 125" stroke="var(--text-secondary)" stroke-width="1.5" fill="none" marker-end="url(#arrow-head)" />
+
+    <!-- Stage 2: Scaffolders -->
+    <g>
+      <rect x="334" y="24" width="268" height="60" rx="8" fill="var(--bg-canvas)" stroke="#0072B2" stroke-width="1.75" />
+      <text x="350" y="48" font-size="14" font-family="Plus Jakarta Sans, sans-serif" fill="var(--text-primary)" font-weight="600">MeDuSa</text>
+      <text x="350" y="68" font-size="12" font-family="Plus Jakarta Sans, sans-serif" fill="var(--text-secondary)">Graph path-cover scaffolding</text>
+
+      <rect x="334" y="95" width="268" height="60" rx="8" fill="var(--bg-canvas)" stroke="#009E73" stroke-width="2" />
+      <text x="350" y="119" font-size="14" font-family="Plus Jakarta Sans, sans-serif" fill="var(--text-primary)" font-weight="600">Multi-CSAR</text>
+      <text x="350" y="139" font-size="12" font-family="Plus Jakarta Sans, sans-serif" fill="var(--text-secondary)">Algebraic genome rearrangements</text>
+
+      <rect x="334" y="166" width="268" height="60" rx="8" fill="var(--bg-canvas)" stroke="#D55E00" stroke-width="1.75" />
+      <text x="350" y="190" font-size="14" font-family="Plus Jakarta Sans, sans-serif" fill="var(--text-primary)" font-weight="600">Ragout</text>
+      <text x="350" y="210" font-size="12" font-family="Plus Jakarta Sans, sans-serif" fill="var(--text-secondary)">Breakpoint-graph synteny blocks</text>
+    </g>
+
+    <!-- Arrows Stage 2 -> Stage 3 -->
+    <path d="M 602 54 L 642 54 L 642 180" stroke="var(--text-secondary)" stroke-width="1.5" fill="none" />
+    <path d="M 602 125 L 642 125" stroke="var(--text-secondary)" stroke-width="1.5" fill="none" />
+    <path d="M 602 196 L 642 196" stroke="var(--text-secondary)" stroke-width="1.5" fill="none" />
+    <path d="M 642 70 L 678 70" stroke="var(--text-secondary)" stroke-width="1.5" fill="none" marker-end="url(#arrow-head)" />
+    <path d="M 642 180 L 678 180" stroke="var(--text-secondary)" stroke-width="1.5" fill="none" marker-end="url(#arrow-head)" />
+
+    <!-- Stage 3: Evaluation -->
+    <g>
+      <rect x="686" y="24" width="262" height="92" rx="8" fill="var(--bg-canvas)" stroke="var(--border-subtle)" stroke-width="1.5" />
+      <text x="700" y="50" font-size="11" font-family="JetBrains Mono, monospace" fill="var(--pst-color-primary)" font-weight="600">03 STRUCTURAL AUDIT</text>
+      <text x="700" y="74" font-size="14" font-family="Plus Jakarta Sans, sans-serif" fill="var(--text-primary)" font-weight="600">QUAST v5.3</text>
+      <text x="700" y="95" font-size="11" font-family="Plus Jakarta Sans, sans-serif" fill="var(--text-secondary)">NGA50, auNGA_norm, misassemblies, N's</text>
+
+      <rect x="686" y="134" width="262" height="92" rx="8" fill="var(--bg-canvas)" stroke="var(--border-subtle)" stroke-width="1.5" />
+      <text x="700" y="160" font-size="11" font-family="JetBrains Mono, monospace" fill="var(--pst-color-accent)" font-weight="600">04 BGC RECOVERY</text>
+      <text x="700" y="184" font-size="14" font-family="Plus Jakarta Sans, sans-serif" fill="var(--text-primary)" font-weight="600">BGC-QUAST v1.1.0</text>
+      <text x="700" y="205" font-size="11" font-family="Plus Jakarta Sans, sans-serif" fill="var(--text-secondary)">antiSMASH v8.0.4, GECCO, DeepBGC, CCF</text>
+    </g>
+  </svg>
+</figure>

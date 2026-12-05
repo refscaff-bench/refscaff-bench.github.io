@@ -1,0 +1,7 @@
+dist/
+site/node_modules/
+site/.astro/
+docs/_build/
+.DS_Store
+__pycache__/
+*.pyc

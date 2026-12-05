@@ -1,0 +1,7 @@
+stage_or_metric,value,unit,cohort_scope
+CAMI2 Hard Mode trios,310,trios,"Marine and Plant-Associated cohorts"
+Staged evaluation trios,108,trios,"GSA ceiling decomposition subset"
+Anti-leakage benchmark MAGs,17,MAGs,"Input genome fraction >= 80%"
+Intact antiSMASH v8.0.4 BGC lift,+40.7,percent,"Multi-CSAR on 17-MAG anti-leakage benchmark"
+Intact GECCO BGC lift,+81.3,percent,"Multi-CSAR on 17-MAG anti-leakage benchmark"
+Ceiling Closure Fraction (CCF),32.35,percent,"Multi-CSAR on 17-MAG anti-leakage benchmark"

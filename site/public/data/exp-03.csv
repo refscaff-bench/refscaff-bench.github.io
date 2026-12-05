@@ -1,0 +1,4 @@
+scaffolder,ns_per_100kbp,relative_misassembly_index_pct,notes
+Multi-CSAR,2811,24,"92.9% fewer N's/100 kbp than Ragout; 76% lower misassemblies than MeDuSa"
+Ragout,39844,,"Observed sequence drop and heavy N-gap padding"
+MeDuSa,,100,"Reference baseline (100%) for relative misassembly comparison"

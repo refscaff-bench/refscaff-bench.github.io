@@ -1,0 +1,80 @@
+---
+import { BIBTEX_CITATION } from '../data/citation';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<div class="inline-flex flex-col items-start gap-2">
+  <div class="inline-flex items-center gap-2">
+    <button
+      type="button"
+      data-copy-bibtex
+      data-bibtex={BIBTEX_CITATION}
+      class="inline-flex items-center gap-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--pst-color-primary)] hover:text-[var(--pst-color-primary)] transition-colors"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+      <span data-copy-label>Copy BibTeX</span>
+    </button>
+    <span class="sr-only" aria-live="polite" data-copy-status></span>
+  </div>
+
+  {!compact && (
+    <details class="w-full max-w-2xl rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs">
+      <summary class="cursor-pointer font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+        Inspect BibTeX entry
+      </summary>
+      <pre class="mt-2 overflow-x-auto font-mono text-[var(--text-primary)] leading-relaxed">{BIBTEX_CITATION}</pre>
+    </details>
+  )}
+</div>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-copy-bibtex]').forEach(function (button) {
+      button.addEventListener('click', async function () {
+        var text = button.getAttribute('data-bibtex') || '';
+        var label = button.querySelector('[data-copy-label]');
+        var status = button.parentElement && button.parentElement.querySelector('[data-copy-status]');
+
+        var copied = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+          }
+        } catch (_) {}
+
+        if (!copied) {
+          try {
+            var textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            copied = document.execCommand('copy');
+            document.body.removeChild(textarea);
+          } catch (_) {}
+        }
+
+        if (copied) {
+          if (label) label.textContent = 'BibTeX copied';
+          if (status) status.textContent = 'BibTeX citation copied to clipboard.';
+          setTimeout(function () {
+            if (label) label.textContent = 'Copy BibTeX';
+          }, 2200);
+        } else {
+          if (label) label.textContent = 'Copy failed';
+          if (status) status.textContent = 'Clipboard copy unavailable in this browser.';
+        }
+      });
+    });
+  })();
+</script>

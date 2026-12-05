@@ -1,0 +1,38 @@
+{
+  "experiment": "exp-03-tool-parameters",
+  "title": "N-gap padding sensitivity and misassembly trade-offs",
+  "takeaway": "Multi-CSAR emits 2,811 N's per 100 kbp compared with 39,844 N's per 100 kbp in Ragout (92.9% lower padding) and reduces misassemblies by 76% relative to MeDuSa.",
+  "sourceRepo": "https://github.com/refscaff-bench/exp-03-tool-parameters",
+  "views": [
+    {
+      "id": "ngap-padding",
+      "label": "N-Gap Padding (N's / 100 kbp)",
+      "yAxisTitle": "N's per 100 kbp (QUAST v5.3)",
+      "xAxisTitle": "Scaffolder",
+      "type": "bar",
+      "series": [
+        {
+          "name": "N's per 100 kbp",
+          "color": ["#009E73", "#D55E00"],
+          "x": ["Multi-CSAR", "Ragout"],
+          "y": [2811, 39844]
+        }
+      ]
+    },
+    {
+      "id": "misassembly-index",
+      "label": "Relative Misassemblies (%)",
+      "yAxisTitle": "Relative misassembly burden (% of MeDuSa)",
+      "xAxisTitle": "Scaffolder",
+      "type": "bar",
+      "series": [
+        {
+          "name": "Relative misassembly index (MeDuSa = 100%)",
+          "color": ["#009E73", "#0072B2"],
+          "x": ["Multi-CSAR (-76%)", "MeDuSa (baseline 100%)"],
+          "y": [24, 100]
+        }
+      ]
+    }
+  ]
+}

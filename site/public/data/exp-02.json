@@ -1,0 +1,47 @@
+{
+  "experiment": "exp-02-phylogenetic-distance",
+  "title": "Evolutionary divergence calibration via pyANI-plus ANIm",
+  "takeaway": "Guide panels span 96.29% to 98.78% ANIm (2.49 percentage points above the 95% species boundary) to separate strain-level vs. species-level reference bias.",
+  "sourceRepo": "https://github.com/refscaff-bench/exp-02-phylogenetic-distance",
+  "views": [
+    {
+      "id": "anim-bounds",
+      "label": "ANIm Calibration Bounds",
+      "yAxisTitle": "Average Nucleotide Identity — ANIm (%)",
+      "xAxisTitle": "Phylogenetic calibration anchor",
+      "type": "bar",
+      "yRange": [90, 100],
+      "series": [
+        {
+          "name": "ANIm (%)",
+          "color": "#0072B2",
+          "x": [
+            "Species boundary (standard)",
+            "Species-tier lower ANIm",
+            "Strain-tier upper ANIm"
+          ],
+          "y": [95.0, 96.29, 98.78]
+        }
+      ]
+    },
+    {
+      "id": "divergence-span",
+      "label": "Divergence Span",
+      "yAxisTitle": "Percentage points (%)",
+      "xAxisTitle": "Metric",
+      "type": "bar",
+      "series": [
+        {
+          "name": "Observed ANIm window",
+          "color": "#009E73",
+          "x": [
+            "Calibrated ANIm span (98.78 - 96.29)",
+            "Margin above 95% species boundary (low)",
+            "Margin above 95% species boundary (high)"
+          ],
+          "y": [2.49, 1.29, 3.78]
+        }
+      ]
+    }
+  ]
+}
